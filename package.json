@@ -59,7 +59,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "tailwindcss": "4.3.5",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "5.9.3"
   },
   "allowScripts": {
