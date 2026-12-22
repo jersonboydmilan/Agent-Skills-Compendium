@@ -116,7 +116,8 @@ succeeded. They compose; neither replaces the other.
 
 **Not a replacement for `SKILL.md`.** That is a packaging format. A definition
 here renders *into* it — `npm run export:skills` produces all 76 as SKILL.md
-packages.
+packages — and `npm run import:skill` reads a package back, naming every field the
+format could not carry for an author to write.
 
 **Not a runtime.** The definitions are data. Enforcement of the governance model
 belongs to whatever executes them, deliberately, so the definitions stay
@@ -426,6 +427,7 @@ does not execute.
 
 ```bash
 npm run export:skills     # dist/skills/<category>/<slug>/SKILL.md — all 76
+npm run import:skill -- path/to/SKILL.md   # the reverse: content/skills/<slug>.yaml
 ```
 
 ```markdown

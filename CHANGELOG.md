@@ -21,6 +21,9 @@ project uses [Semantic Versioning](https://semver.org/).
 - Opt-in analytics transport: `registerCollector(fn)` drains the event queue into any
   collector, and `registerBeacon(url)` sends batches when the tab is hidden. Respects Do Not
   Track; no vendor dependency (#15).
+- `npm run import:skill -- path/to/SKILL.md` reads a SKILL.md package into
+  `content/skills/<slug>.yaml`. Fields the format cannot carry are left failing the schema and
+  listed for the author; nothing is invented (#14).
 
 ## [0.3.0] — 2026-10-12
 
