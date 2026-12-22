@@ -532,8 +532,11 @@ environment file. `npm run check` is exactly what CI runs.
 - Typography uses system font stacks rather than a webfont, so the build has no network
   dependency. Swapping in a licensed face is a change to `--font-sans` / `--font-mono` in
   `src/app/globals.css`.
-- Analytics events are queued on `window.__skillCompendiumEvents` for a collector to drain.
-  No vendor is wired up.
+- Analytics events are queued on `window.__skillCompendiumEvents` and never leave the tab
+  unless a deployment opts in: `registerCollector(fn)` in `src/lib/analytics.ts` hands the
+  backlog and every later event to any transport, and `registerBeacon(url)` POSTs batches with
+  `navigator.sendBeacon` when the tab is hidden. Both respect Do Not Track. No vendor is wired
+  up.
 - The composer is client-side and produces a workflow specification; it does not execute
   anything. Execution is deliberately out of scope for v1 but nothing in the data model
   blocks it. Its selection and workflow name live in the query string, so a composition
