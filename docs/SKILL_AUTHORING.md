@@ -163,11 +163,18 @@ Four kinds of edge: `prerequisites` (must run first), `complementary` (used alon
 ## The loop
 
 ```bash
-cp content/skills/source-credibility-assessment.yaml content/skills/<your-slug>.yaml
-# edit it
+npm run new:skill -- <your-slug> --category <category> --layer <L1..L5>
+# replace every "TODO:" placeholder in content/skills/<your-slug>.yaml
 npm run validate:content     # schema + every reference, exits non-zero on any error
 npm run dev                  # read your skill at /skills/<your-slug>
 ```
+
+`new:skill` writes the minimal skeleton below with `id: skl-<slug>`, `version: 1.0.0`, empty
+relationship arrays and today's timestamps. It rejects a malformed slug or one that already
+exists. `--category` defaults to `knowledge-management` and `--layer` to `L2`. Every prose field
+is a `TODO:` placeholder: the skeleton passes the validator so you can iterate on it, which
+also means the validator will not catch a placeholder you forgot. Search for `TODO:` before
+opening the pull request.
 
 `validate:content` checks the canonical schema on every file, that filenames match slugs,
 that ids are unique, that every category, layer and tool exists, and that every
