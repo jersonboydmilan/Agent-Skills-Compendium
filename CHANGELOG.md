@@ -15,6 +15,8 @@ project uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Star history chart in the README.
+- `validate:content` enforces the governance admission rules: a skill above `low` risk must
+  list `restricted_actions`, and `required_permissions` may not contain wildcards (#10).
 
 ## [0.3.0] — 2026-10-12
 

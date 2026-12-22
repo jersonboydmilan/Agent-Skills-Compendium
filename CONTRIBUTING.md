@@ -78,7 +78,9 @@ Additional admission rules:
   unsure" is not an escalation rule.
 - **Relationships must resolve.** The validator rejects dangling edges.
 - **Restricted actions are mandatory above low risk.** State what the skill may not do, in
-  terms a runtime could enforce.
+  terms a runtime could enforce. The validator rejects a `medium`, `high` or `critical` skill
+  with no `restricted_actions`, and any wildcard in `required_permissions` (`web.read`, not
+  `web.*`).
 - **One skill, one outcome.** Composite work belongs in the composer.
 - **Tools are referenced, not invented.** Ids come from `content/tools.yaml`.
 
@@ -89,8 +91,8 @@ licenses.
 
 1. Fork, and branch from `main`. Branch names like `skill/<slug>` or `fix/<short-thing>`.
 2. Write the definition to `content/skills/<slug>.yaml`. The filename must match the slug.
-3. Run `npm run validate:content`. It enforces the schema and resolves every reference. It
-   must exit zero.
+3. Run `npm run validate:content`. It enforces the schema, resolves every reference and checks
+   the governance rules above. It must exit zero.
 4. Run `npm run check`, and `npm run build` for code changes.
 5. Version it. New skills start at `1.0.0`. A procedure change is a minor bump; a change to
    inputs, outputs or validation is a major bump, because it breaks consumers. Set

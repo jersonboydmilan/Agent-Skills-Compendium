@@ -6,7 +6,8 @@
 /**
  * Content validator. Runs the canonical schema over every YAML file and then
  * checks referential integrity across the registry: categories, layers, tools
- * and every skill-to-skill relationship must resolve.
+ * and every skill-to-skill relationship must resolve. It also enforces the
+ * governance admission rules from CONTRIBUTING.md (src/lib/governance-rules.ts).
  *
  * Run with `npm run validate:content`. Exits non-zero on any error.
  */
@@ -20,6 +21,7 @@ import {
   toolSchema,
   type Skill,
 } from "../src/lib/schema";
+import { governanceViolations } from "../src/lib/governance-rules";
 
 const ROOT = join(process.cwd(), "content");
 const errors: string[] = [];
@@ -83,6 +85,10 @@ for (const skill of skills) {
       if (ref === skill.slug) errors.push(`${where}: ${field} references itself`);
       else if (!slugs.has(ref)) errors.push(`${where}: ${field} → unknown skill "${ref}"`);
     }
+  }
+
+  for (const violation of governanceViolations(skill)) {
+    errors.push(`${where}: ${violation}`);
   }
 
   const declared = new Set(skill.related_skills.prerequisites);

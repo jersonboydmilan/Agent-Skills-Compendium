@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { repository } from "../src/lib/content-store";
+import { governanceViolations } from "../src/lib/governance-rules";
 
 test("every skill points at a category and a layer that exist", async () => {
   const [skills, categories, layers] = await Promise.all([
@@ -54,4 +55,26 @@ test("a layer resolves by id as well as by slug", async () => {
   const byId = await repository.getLayer("L1");
   const bySlug = await repository.getLayer("cognitive");
   assert.deepEqual(byId, bySlug);
+});
+
+test("every skill meets the governance admission rules", async () => {
+  const skills = await repository.listSkills();
+  for (const skill of skills) {
+    assert.deepEqual(governanceViolations(skill), [], `${skill.slug}: governance rule broken`);
+  }
+});
+
+test("the governance rules reject a risky skill with no restrictions and wildcard permissions", () => {
+  assert.deepEqual(
+    governanceViolations({ risk_level: "low", restricted_actions: [], required_permissions: ["web.read"] }),
+    [],
+  );
+  const violations = governanceViolations({
+    risk_level: "high",
+    restricted_actions: [],
+    required_permissions: ["web.*", "fs.read"],
+  });
+  assert.equal(violations.length, 2);
+  assert.match(violations[0], /restricted_actions/);
+  assert.match(violations[1], /web\.\*/);
 });
