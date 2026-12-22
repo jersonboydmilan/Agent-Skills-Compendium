@@ -33,8 +33,12 @@ the tool, the skill supplies the procedure, validation and escalation.
 
 **Not a replacement for `SKILL.md`.** SKILL.md-style formats are packaging. A
 Compendium definition can be *rendered into* SKILL.md — `npm run export:skills`
-does exactly that for all 76 skills. Packaging and definition are different
-concerns, and the Compendium is deliberately not opinionated about which
+does exactly that for all 76 skills — and a SKILL.md package can be read back
+with `npm run import:skill -- path/to/SKILL.md`. The import recovers what the
+format carries and never invents the rest: a generic SKILL.md has no failure
+modes, validation criteria or ratings, so the imported file fails
+`validate:content` until an author writes them, and the importer names every
+one. Packaging and definition are different concerns, and the Compendium is deliberately not opinionated about which
 packaging an ecosystem prefers.
 
 **Not a runtime.** Nothing here requires a particular executor. The definitions

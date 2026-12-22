@@ -41,6 +41,7 @@
     "generate:schema": "tsx scripts/generate-schema.ts",
     "export:skills": "tsx scripts/export-skill-md.ts",
     "new:skill": "tsx scripts/new-skill.ts",
+    "import:skill": "tsx scripts/import-skill-md.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "check": "npm run typecheck && npm run lint && npm run validate:content && npm test"
   },
