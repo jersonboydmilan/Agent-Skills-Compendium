@@ -18,6 +18,9 @@ project uses [Semantic Versioning](https://semver.org/).
 - `validate:content` enforces the governance admission rules: a skill above `low` risk must
   list `restricted_actions`, and `required_permissions` may not contain wildcards (#10).
 - `npm run new:skill -- <slug>` scaffolds a new definition from the minimal template (#11).
+- Opt-in analytics transport: `registerCollector(fn)` drains the event queue into any
+  collector, and `registerBeacon(url)` sends batches when the tab is hidden. Respects Do Not
+  Track; no vendor dependency (#15).
 
 ## [0.3.0] — 2026-10-12
 
